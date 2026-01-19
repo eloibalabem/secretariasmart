@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secretaria Smart | CREALIX</title>
+    <link rel="icon" type="image/webp" href="https://i.ibb.co/CK7kYL6F/Favicon-Secretaria-Smart-512-x-512px.webp">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/CK7kYL6F/Favicon-Secretaria-Smart-512-x-512px.webp">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              crealix: {
+                bg: '#ffffff', // Changed to white
+                purple: '#A020F0',
+                cyan: '#00FFFF',
+                darkgray: '#111111',
+                slate: '#F8FAFC', // Light background alternate
+              }
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'spin-slow': 'spin 12s linear infinite',
+              'shimmer': 'shimmer 2s infinite',
+              'infinite-scroll': 'scroll 25s linear infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              'pulse-glow': {
+                '0%, 100%': { opacity: '1', boxShadow: '0 0 20px rgba(160, 32, 240, 0.4)' },
+                '50%': { opacity: '.9', boxShadow: '0 0 30px rgba(0, 255, 255, 0.6)' },
+              },
+              shimmer: {
+                '0%': { transform: 'translateX(-100%)' },
+                '100%': { transform: 'translateX(100%)' }
+              },
+              scroll: {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-50%)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #ffffff;
+        color: #111827; /* gray-900 */
+        overflow-x: hidden;
+      }
+      /* Custom Scrollbar - Light Theme */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d1d5db; /* gray-300 */
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #A020F0;
+      }
+      
+      /* 3D Cube Styles - Adapted for Light Mode */
+      .cube-wrapper {
+        perspective: 1000px;
+      }
+      .cube {
+        width: 100px;
+        height: 100px;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: spin-cube 15s infinite linear;
+      }
+      .cube-face {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        border: 1px solid rgba(160, 32, 240, 0.3); /* Subtle purple border */
+        background: rgba(255, 255, 255, 0.9); /* Mostly white/glass */
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05); /* Soft shadow */
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 700;
+        background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(240,249,255,0.9));
+        color: #111827;
+      }
+      /* Add gradients to text inside cube */
+      .cube-face {
+        background-clip: padding-box;
+      }
+      
+      .front  { transform: rotateY(0deg) translateZ(50px); }
+      .back   { transform: rotateY(180deg) translateZ(50px); }
+      .right  { transform: rotateY(90deg) translateZ(50px); }
+      .left   { transform: rotateY(-90deg) translateZ(50px); }
+      .top    { transform: rotateX(90deg) translateZ(50px); }
+      .bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+      @keyframes spin-cube {
+        from { transform: rotateX(0deg) rotateY(0deg); }
+        to { transform: rotateX(360deg) rotateY(360deg); }
+      }
+
+      /* Glow Utilities - Refined for Light Mode */
+      .neon-text {
+        background: linear-gradient(to right, #A020F0, #00FFFF);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+      }
+      
+      .glass-card-light {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
